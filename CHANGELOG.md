@@ -1,0 +1,15 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project follows [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+
+- `dark-mode`: per-site dark mode toggle for Chrome and Firefox.
+- `image-quick-save`: save an image by hovering over it.
+- `youtube-subbar`: horizontal subscriptions bar on YouTube.
+- One build command for every extension and both browsers.
