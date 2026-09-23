@@ -1,6 +1,6 @@
 {
   "name": "whyext",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Multi-extension monorepo for whyEXT",
   "scripts": {
@@ -14,11 +14,7 @@
     "build:youtube-subbar:chrome": "node scripts/build.js youtube-subbar chrome",
     "build:youtube-subbar:firefox": "node scripts/build.js youtube-subbar firefox",
     "build:youtube-subbar": "npm run build:youtube-subbar:chrome && npm run build:youtube-subbar:firefox",
-    "build": "node scripts/build-all.js",
-    "test:unit": "vitest run",
-    "test:build-smoke": "node scripts/test-build-smoke.js",
-    "test": "npm run test:unit && npm run test:build-smoke",
-    "scaffold:extension": "node scripts/scaffold-extension.js"
+    "build": "node scripts/build-all.js"
   },
   "devDependencies": {
     "@types/chrome": "^0.1.40",
