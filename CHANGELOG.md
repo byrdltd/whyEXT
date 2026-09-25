@@ -13,3 +13,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 - `image-quick-save`: save an image by hovering over it.
 - `youtube-subbar`: horizontal subscriptions bar on YouTube.
 - One build command for every extension and both browsers.
+
+### Fixed
+
+- Firefox: extensions load with a background script and declare that they collect no data (Firefox 140+, Android 142+).
+- `image-quick-save`: hovering over text inside a page no longer throws.

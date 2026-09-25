@@ -27,12 +27,26 @@
     return undefined;
   }
 
-  function isInsideSubbar(target: HTMLElement | null) {
+  function getElementFromEventTarget(target: EventTarget | null | undefined): Element | null {
     if (!target) {
+      return null;
+    }
+    if (target instanceof Element) {
+      return target;
+    }
+    if (target instanceof Text) {
+      return target.parentElement;
+    }
+    return null;
+  }
+
+  function isInsideSubbar(target: EventTarget | null | undefined) {
+    const el = getElementFromEventTarget(target);
+    if (!el) {
       return false;
     }
     return Boolean(
-      target.closest(
+      el.closest(
         "#whyext-subbar-root, .whyext-subbar-panel, .whyext-subbar-chip-row, .whyext-subbar-chip, .whyext-subbar-pin-btn"
       )
     );
@@ -150,7 +164,7 @@
       return;
     }
 
-    const target = event.target as HTMLElement | null;
+    const target = getElementFromEventTarget((event as PointerEvent).target);
     if (!target) {
       return;
     }
@@ -176,7 +190,7 @@
 
   function handlePointerMove(event?: Event) {
     if (event) {
-      const target = event.target as HTMLElement | null;
+      const target = getElementFromEventTarget((event as PointerEvent).target);
       if (isInsideSubbar(target)) {
         hideButton();
         return;
@@ -207,7 +221,7 @@
     document.addEventListener(
       "pointerout",
       (event) => {
-        const toElement = (event as PointerEvent).relatedTarget as HTMLElement | null;
+        const toElement = getElementFromEventTarget((event as PointerEvent).relatedTarget);
         const button = ensureButton();
         if (
           toElement &&
