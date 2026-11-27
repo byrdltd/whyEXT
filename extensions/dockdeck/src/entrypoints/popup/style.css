@@ -1,0 +1,194 @@
+:root {
+  color-scheme: dark;
+
+  --ilb-surface-base: #101014;
+  --ilb-surface-elevated: #17171d;
+  --ilb-surface-card: #1c1c24;
+  --ilb-surface-interactive: rgba(255, 255, 255, 0.06);
+  --ilb-surface-interactive-hover: rgba(255, 255, 255, 0.11);
+
+  --ilb-border-subtle: rgba(255, 255, 255, 0.08);
+  --ilb-border-default: rgba(255, 255, 255, 0.14);
+
+  --ilb-text-primary: #f4f4f6;
+  --ilb-text-secondary: #c4c4cc;
+  --ilb-text-muted: #8e8e9a;
+
+  --ilb-accent: #f43f5e;
+  --ilb-accent-soft: rgba(244, 63, 94, 0.16);
+
+  --ilb-radius-md: 9px;
+  --ilb-radius-lg: 12px;
+  --ilb-radius-pill: 999px;
+
+  --ilb-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+  --ilb-duration-fast: 140ms;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --ilb-surface-base: #f7f7f9;
+    --ilb-surface-elevated: #ffffff;
+    --ilb-surface-card: #f0f0f4;
+    --ilb-surface-interactive: rgba(16, 16, 22, 0.05);
+    --ilb-surface-interactive-hover: rgba(16, 16, 22, 0.10);
+
+    --ilb-border-subtle: rgba(16, 16, 22, 0.08);
+    --ilb-border-default: rgba(16, 16, 22, 0.14);
+
+    --ilb-text-primary: #141419;
+    --ilb-text-secondary: #3a3a46;
+    --ilb-text-muted: #6c6c78;
+  }
+
+  .row input[type="checkbox"] {
+    background: rgba(16, 16, 22, 0.16);
+  }
+
+  .row input[type="checkbox"]::after {
+    background: #ffffff;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 316px;
+  background: var(--ilb-surface-base);
+  color: var(--ilb-text-primary);
+  font-family: var(--ilb-font-sans);
+}
+
+.popup {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ilb-border-subtle);
+}
+
+.logo {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--ilb-radius-md);
+  border: 1px solid var(--ilb-border-default);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ilb-text-primary);
+}
+
+.subtitle {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  color: var(--ilb-text-muted);
+}
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--ilb-radius-md);
+  background: var(--ilb-surface-elevated);
+  border: 1px solid var(--ilb-border-subtle);
+  font-size: 12.5px;
+  color: var(--ilb-text-secondary);
+  cursor: pointer;
+  transition: background-color var(--ilb-duration-fast) ease, border-color var(--ilb-duration-fast) ease, color var(--ilb-duration-fast) ease;
+}
+
+.row:hover {
+  background: var(--ilb-surface-card);
+  border-color: var(--ilb-border-default);
+  color: var(--ilb-text-primary);
+}
+
+/* Özel semantik anahtar (toggle switch) */
+.row input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 34px;
+  height: 20px;
+  border-radius: var(--ilb-radius-pill);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--ilb-border-default);
+  cursor: pointer;
+  flex-shrink: 0;
+  margin: 0;
+  transition: background-color var(--ilb-duration-fast) ease, border-color var(--ilb-duration-fast) ease;
+}
+
+.row input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ilb-text-primary);
+  transition: left var(--ilb-duration-fast) ease;
+}
+
+.row input[type="checkbox"]:checked {
+  background: var(--ilb-accent);
+  border-color: var(--ilb-accent);
+}
+
+.row input[type="checkbox"]:checked::after {
+  left: 16px;
+}
+
+.hint-card {
+  padding: 9px 11px;
+  border-radius: var(--ilb-radius-md);
+  background: var(--ilb-surface-interactive);
+  border: 1px solid var(--ilb-border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.hint-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ilb-text-secondary);
+}
+
+.hint-body {
+  font-size: 11px;
+  color: var(--ilb-text-muted);
+  line-height: 1.4;
+}
+
+.footer {
+  font-size: 11px;
+  color: var(--ilb-text-muted);
+  text-align: center;
+  padding-top: 6px;
+  border-top: 1px solid var(--ilb-border-subtle);
+}

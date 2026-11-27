@@ -10,6 +10,7 @@ and this project follows [Semantic Versioning](https://semver.org/).
 ### Added
 
 - `dark-mode`: per-site dark mode toggle for Chrome and Firefox.
+- `dockdeck`: video dock, media download, open in new tab and carousel gallery with ZIP download on Instagram.
 - `image-quick-save`: save an image by hovering over it.
 - `youtube-subbar`: horizontal subscriptions bar on YouTube.
 - One build command for every extension and both browsers.

@@ -17,6 +17,7 @@ Design goals:
 ## Extensions
 
 - `extensions/dark-mode`: simple per-domain dark mode toggle
+- `extensions/dockdeck`: video dock, media download and carousel gallery for Instagram (own WXT build, see its README)
 - `extensions/image-quick-save`: hover-to-save images quickly
 - `extensions/youtube-subbar`: enhanced horizontal subscriptions bar for YouTube
 

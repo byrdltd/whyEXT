@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DockDeck</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="header">
+        <img src="/icon/48.png" alt="DockDeck" class="logo" />
+        <div>
+          <h1 data-i18n="extShortName">DockDeck</h1>
+          <p class="subtitle" data-i18n="popupSubtitle">Carousel Gallery &amp; Media Dock</p>
+        </div>
+      </header>
+
+      <section class="settings">
+        <label class="row">
+          <span data-i18n="settingEnabled">Extension enabled</span>
+          <input id="enabled" type="checkbox" />
+        </label>
+
+        <label class="row">
+          <span data-i18n="settingVideoBar">Video dock &amp; timeline</span>
+          <input id="showVideoBar" type="checkbox" />
+        </label>
+
+        <label class="row">
+          <span data-i18n="settingImageButtons">Photo &amp; carousel action dock</span>
+          <input id="showImageButtons" type="checkbox" />
+        </label>
+
+        <label class="row">
+          <span data-i18n="settingRememberVolume">Remember volume &amp; playback speed</span>
+          <input id="rememberVolume" type="checkbox" />
+        </label>
+
+        <label class="row">
+          <span data-i18n="settingKeyboardShortcuts">Keyboard shortcuts</span>
+          <input id="keyboardShortcuts" type="checkbox" />
+        </label>
+      </section>
+
+      <section class="hint-card">
+        <div class="hint-title" data-i18n="shortcutsHintTitle">Shortcuts</div>
+        <div class="hint-body" data-i18n="shortcutsHintBody">
+          ← / → Seek 5s · M Mute · G Gallery · D Download
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span data-i18n="popupFooter">No data collected · Works only on instagram.com</span>
+      </footer>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
