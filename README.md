@@ -16,52 +16,51 @@ Design goals:
 
 ## Extensions
 
-- `extensions/dark-mode`: simple per-domain dark mode toggle
-- `extensions/dockdeck`: video dock, media download and carousel gallery for Instagram (own WXT build, see its README)
-- `extensions/image-quick-save`: hover-to-save images quickly
-- `extensions/youtube-subbar`: enhanced horizontal subscriptions bar for YouTube
+| Extension | What it does | Status |
+|---|---|---|
+| [`dockdeck`](extensions/dockdeck/) | DockDeck for Instagram: video dock, one-click media download, open in new tab, carousel gallery with ZIP download | Active |
+| [`image-quick-save`](extensions/image-quick-save/) | Save an image from a hover button | Maintained |
+| [`dark-mode`](extensions/dark-mode/) | Per-site dark mode toggle | No longer maintained |
+| [`youtube-subbar`](extensions/youtube-subbar/) | Horizontal subscriptions bar on YouTube | No longer maintained |
 
 Each extension has its own README and privacy notice in `extensions/<name>/`.
 
 ## Build
+
+### DockDeck
+
+DockDeck has its own build (WXT) and needs Node.js 24 (`extensions/dockdeck/.node-version`).
+
+```bash
+cd extensions/dockdeck
+npm ci
+npm run build:chrome   # .output/chrome-mv3
+npm run build          # .output/firefox-mv3
+```
+
+### Other extensions
 
 ```bash
 npm ci
 npm run build
 ```
 
-Per-extension commands:
-
-```bash
-npm run build:dark-mode
-npm run build:dark-mode:chrome
-npm run build:dark-mode:firefox
-npm run build:image-quick-save
-npm run build:image-quick-save:chrome
-npm run build:image-quick-save:firefox
-npm run build:youtube-subbar
-npm run build:youtube-subbar:chrome
-npm run build:youtube-subbar:firefox
-```
+Per-extension commands follow the pattern `npm run build:<name>`,
+`npm run build:<name>:chrome` and `npm run build:<name>:firefox`.
+Output goes to `extensions/<name>/dist/chrome` and `extensions/<name>/dist/firefox`.
 
 ### Load in Chrome / Brave / Edge
 
 1. Open `chrome://extensions`
 2. Enable Developer mode
 3. Click "Load unpacked"
-4. Select one extension folder:
-   - `extensions/dark-mode/dist/chrome`
-   - `extensions/image-quick-save/dist/chrome`
-   - `extensions/youtube-subbar/dist/chrome`
+4. Select the build folder: `extensions/dockdeck/.output/chrome-mv3` or `extensions/<name>/dist/chrome`
 
 ### Load in Firefox
 
 1. Open `about:debugging#/runtime/this-firefox`
 2. Click "Load Temporary Add-on..."
-3. Select one extension manifest:
-   - `extensions/dark-mode/dist/firefox/manifest.json`
-   - `extensions/image-quick-save/dist/firefox/manifest.json`
-   - `extensions/youtube-subbar/dist/firefox/manifest.json`
+3. Select the manifest: `extensions/dockdeck/.output/firefox-mv3/manifest.json` or `extensions/<name>/dist/firefox/manifest.json`
 
 ## More
 

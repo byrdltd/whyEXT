@@ -1,15 +1,7 @@
 import { t } from '@/lib/i18n';
 import type { RuntimeRequest, RuntimeResponse } from '@/lib/types';
+import { isInstagramMediaUrl } from '@/lib/media-url';
 import { buildZipArchive, type ZipEntryInput } from '@/lib/zip-builder';
-
-function isAllowedMediaUrl(url: string): boolean {
-  try {
-    const parsed = new URL(url);
-    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
-  } catch {
-    return false;
-  }
-}
 
 function sanitizeFilename(name: string): string {
   const cleaned = name
@@ -37,7 +29,7 @@ async function handleDownloadZip(
   const usedNames = new Set<string>();
 
   for (const item of items) {
-    if (!isAllowedMediaUrl(item.url)) continue;
+    if (!isInstagramMediaUrl(item.url)) continue;
     const response = await fetch(item.url);
     if (!response.ok) continue;
     const buffer = await response.arrayBuffer();
@@ -103,7 +95,7 @@ export default defineBackground(() => {
       }
 
       if (message.type === 'OPEN_IN_NEW_TAB') {
-        if (!isAllowedMediaUrl(message.url)) {
+        if (!isInstagramMediaUrl(message.url)) {
           sendResponse({ ok: false, error: t('errInvalidMediaUrl') });
           return false;
         }
@@ -121,7 +113,7 @@ export default defineBackground(() => {
       }
 
       if (message.type === 'DOWNLOAD_MEDIA') {
-        if (!isAllowedMediaUrl(message.url)) {
+        if (!isInstagramMediaUrl(message.url)) {
           sendResponse({ ok: false, error: t('errInvalidDownloadUrl') });
           return false;
         }

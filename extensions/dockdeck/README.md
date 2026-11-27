@@ -1,6 +1,6 @@
 # DockDeck for Instagram
 
-Firefox (and Zen Browser) Manifest V3 extension that brings a unified **Media Dock**, **minimal video timeline**, **one-click download / open in new tab**, and a **Carousel Gallery modal with batch ZIP download** to Instagram.
+Chrome and Firefox (and Zen Browser) Manifest V3 extension that brings a unified **Media Dock**, **minimal video timeline**, **one-click download / open in new tab**, and a **Carousel Gallery modal with batch ZIP download** to Instagram.
 
 ## Features
 

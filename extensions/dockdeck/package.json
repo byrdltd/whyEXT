@@ -1,6 +1,6 @@
 {
   "name": "dockdeck",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "type": "module",
   "description": "DockDeck for Instagram — Video playback bar, one-click media download, open in new tab, and carousel gallery.",

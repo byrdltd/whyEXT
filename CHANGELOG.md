@@ -19,3 +19,4 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 - Firefox: extensions load with a background script and declare that they collect no data (Firefox 140+, Android 142+).
 - `image-quick-save`: hovering over text inside a page no longer throws.
+- `dockdeck`: downloads and new tabs accept only Instagram media addresses over https.
