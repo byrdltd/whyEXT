@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/icon-256.png" alt="" width="96"></p>
+
 # whyEXT
 
 Multi-extension monorepo for cross-browser extensions.
